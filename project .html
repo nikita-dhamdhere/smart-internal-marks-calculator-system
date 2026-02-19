@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Marks Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="password"], input[type="number"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e7f3e7;
+            border: 1px solid #4CAF50;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+        .dashboard {
+            margin-top: 20px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .table th {
+            background-color: #f2f2f2;
+        }
+        .logout {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .link {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        .flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .flex div {
+            flex: 1;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div id="login">
+            <h1>Login</h1>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Username / Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Role:</label>
+                    <select id="role" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                    </select>
+                </div>
+                <button type="submit">Login</button>
+                <p><a href="#" class="link">Forgot Password?</a></p>
+            </form>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden dashboard">
+            <h2>Admin Dashboard</h2>
+            <h3>Add Department</h3>
+            <form id="addDeptForm">
+                <div class="form-group">
+                    <label for="deptName">Department Name:</label>
+                    <input type="text" id="deptName" required>
+                </div>
+                <button type="submit">Add Department</button>
+            </form>
+            <h3>Add Subject</h3>
+            <form id="addSubForm">
+                <div class="form-group">
+                    <label for="subName">Subject Name:</label>
+                    <input type="text" id="subName" required>
+                </div>
+                <div class="form-group">
+                    <label for="subDept">Department:</label>
+                    <select id="subDept" required>
+                        <option value="bca">BCA</option>
+                        <option value="bba">BBA</option>
+                        <option value="bcom">BCOM</option>
+                    </select>
+                </div>
+                <button type="submit">Add Subject</button>
+            </form>
+            <h3>Add Faculty</h3>
+            <form id="addFacForm">
+                <div class="form-group">
+                    <label for="facName">Faculty Name:</label>
+                    <input type="text" id="facName" required>
+                </div>
+                <div class="form-group">
+                    <label for="facDept">Department:</label>
+                    <select id="facDept" required>
+                        <option value="bca">BCA</option>
+                        <option value="bba">BBA</option>
+                        <option value="bcom">BCOM</option>
+                    </select>
+                </div>
+                <button type="submit">Add Faculty</button>
+            </form>
+            <h3>View Reports</h3>
+            <p>Overall reports would be displayed here (simulated).</p>
+            <div class="logout">
+                <button id="adminLogout">Logout</button>
+            </div>
+        </div>
+
+        <!-- Teacher Dashboard -->
+        <div id="teacherDashboard" class="hidden dashboard">
+            <h2>Teacher Dashboard</h2>
+            <div class="form-group">
+                <label for="selectDept">Select Department:</label>
+                <select id="selectDept" required>
+                    <option value="bca">BCA</option>
+                    <option value="bba">BBA</option>
+                    <option value="bcom">BCOM</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="selectSub">Select Subject:</label>
+                <select id="selectSub" required>
+                    <option value="programming">Programming</option>
+                    <option value="database">Database</option>
+                    <option value="webdev">Web Development</option>
+                </select>
+            </div>
+            <button id="enterMarksBtn">Enter Student Marks</button>
+            <div id="marksEntry" class="hidden">
+                <h3>Marks Entry</h3>
+                <div class="form-group">
+                    <label for="studentSelect">Student:</label>
+                    <select id="studentSelect" required>
+                        <option value="student1">Student 1 (Roll: 101)</option>
+                        <option value="student2">Student 2 (Roll: 102)</option>
+                    </select>
+                </div>
+                <div class="flex">
+                    <div class="form-group">
+                        <label for="assignments">Assignments:</label>
+                        <input type="number" id="assignments" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="unitTest1">Unit Test 1:</label>
+                        <input type="number" id="unitTest1" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="unitTest2">Unit Test 2:</label>
+                        <input type="number" id="unitTest2" min="0" max="100" required>
+                    </div>
+                </div>
+                <div class="flex">
+                    <div class="form-group">
+                        <label for="attendance">Attendance:</label>
+                        <input type="number" id="attendance" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="practical">Practical:</label>
+                        <input type="number" id="practical" min="0" max="100" required>
+                    </div>
+                </div>
+                <button id="calculateTotalBtn">Calculate Total</button>
+                <div id="totalResult" class="result hidden"></div>
+                <button id="saveMarksBtn">Save Marks</button>
+            </div>
+            <div class="logout">
+                <button id="teacherLogout">Logout</button>
+            </div>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="hidden dashboard">
+            <h2>Student Dashboard</h2>
+            <h3>Internal Marks</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Programming</td>
+                        <td>85</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>78</td>
+                    </tr>
+                    <tr>
+                        <td>Web Development</td>
+                        <td>92</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="result">Total: 255/300 | Percentage: 85% | Grade: A</div>
+            <button id="downloadPDF">Download PDF</button>
+            <div class="logout">
+                <button id="studentLogout">Logout</button>
+            </div>
+        </div>
+
+        <!-- Department Filter Page -->
+        <div id="deptFilter" class="hidden dashboard">
+            <h2>Department-wise Filter</h2>
+            <div class="form-group">
+                <label for="filterDept">Select Department:</label>
+                <select id="filterDept" required>
+                    <option value="bca">BCA</option>
+                    <option value="bba">BBA</option>
+                    <option value="bcom">BCOM</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="search">Search Student:</label>
+                <input type="text" id="search" placeholder="Enter name or roll">
+            </div>
+            <div class="form-group">
+                <label for="semester">Filter by Semester:</label>
+                <select id="semester">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                </select>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll No</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+                <tbody id="studentList">
+                    <tr>
+                        <td>John Doe</td>
+                        <td>101</td>
+                        <td>BCA</td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>102</td>
+                        <td>BCA</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="logout">
+                <button id="filterLogout">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate data storage
+        let departments = ['bca', 'bba', 'bcom'];
+        let subjects = { bca: ['programming', 'database', 'webdev'] };
+        let faculty = [];
+        let marks = {};
+
+        // Login
+        const loginForm = document.getElementById('loginForm');
+        const login = document.getElementById('login');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const teacherDashboard = document.getElementById('teacherDashboard');
+        const studentDashboard = document.getElementById('studentDashboard');
+        const deptFilter = document.getElementById('deptFilter');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const role = document.getElementById('role').value;
+            login.classList.add('hidden');
+            if (role === 'admin') {
+                adminDashboard.classList.remove('hidden');
+            } else if (role === 'teacher') {
+                teacherDashboard.classList.remove('hidden');
+            } else if (role === 'student') {
+                studentDashboard.classList.remove('hidden');
+            }
+        });
+
+        // Admin Forms
+        document.getElementById('addDeptForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Department added (simulated)');
+        });
+        document.getElementById('addSubForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Subject added (simulated)');
+        });
+        document.getElementById('addFacForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Faculty added (simulated)');
+        });
+
+        // Teacher Marks Entry
+        document.getElementById('enterMarksBtn').addEventListener('click', function() {
+            document.getElementById('marksEntry').classList.remove('hidden');
+        });
+        document.getElementById('calculateTotalBtn').addEventListener('click', function() {
+            const assignments = parseFloat(document.getElementById('assignments').value) || 0;
+            const unitTest1 = parseFloat(document.getElementById('unitTest1').value) || 0;
+            const unitTest2 = parseFloat(document.getElementById('unitTest2').value) || 0;
+            const attendance = parseFloat(document.getElementById('attendance').value) || 0;
+            const practical = parseFloat(document.getElementById('practical').value) || 0;
+
+            // Adapted calculation: Assuming quizzes = unit tests, assignments, midterms = practical, but using original formulas
+            // For simplicity, calculate as per original: Quizzes (unitTest1 + unitTest2)/2 as midterms, assignments, attendance as quizzes? Wait, adapt.
+            // Original: Quizzes: (totalMarks / (num*100)) *15, but here no num, so assume 2 quizzes.
+            const quizContrib = ((unitTest1 + unitTest2) / 2 / 100) * 15; // Simplified
+            const assignContrib = (assignments / 100) * 10;
+            const midtermContrib = (practical / 100) * 25;
+            const total = quizContrib + assignContrib + midtermContrib;
+
+            document.getElementById('totalResult').textContent = `Internal Marks: ${total.toFixed(2)} out of 50`;
+            document.getElementById('totalResult').classList.remove('hidden');
+        });
+        document.getElementById('saveMarksBtn').addEventListener('click', function() {
+            alert('Marks saved (simulated)');
+        });
+
+        // Download PDF (simulated)
+        document.getElementById('downloadPDF').addEventListener('click', function() {
+            alert('PDF download simulated');
+        });
+
+        // Logout buttons
+        document.getElementById('adminLogout').addEventListener('click', logout);
+        document.getElementById('teacherLogout').addEventListener('click', logout);
+        document.getElementById('studentLogout').addEventListener('click', logout);
+        document.getElementById('filterLogout').addEventListener('click', logout);
+
+        function logout() {
+            adminDashboard.classList.add('hidden');
+            teacherDashboard.classList.add('hidden');
+            studentDashboard.classList.add('hidden');
+            deptFilter.classList.add('hidden');
+            login.classList.remove('hidden');
+            loginForm.reset();
+        }
+    </script>
+</body>
+</html>
